@@ -1,0 +1,180 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    transition: background 1s ease-in-out;
+    background-color: #2c3e50;
+}
+
+/* --- ARKA PLANLAR (GÜNCEL) --- */
+
+/* Az bulutlu ve Açık havalar için aydınlık görsel */
+.bg-sunny { 
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+    url('https://images.unsplash.com/photo-1571457403686-45e398766082?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover; 
+}
+
+/* Kapalı ve Puslu havalar için nötr görsel */
+.bg-clouds { 
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+    url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1920&q=80') center/cover; 
+}
+
+/* Yağmurlu ve Fırtınalı havalar için karanlık görsel */
+.bg-rain { 
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+    url('https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?auto=format&fit=crop&w=1920&q=80') center/cover; 
+}
+
+.bg-default { background: #2c3e50; }
+
+/* --- KONTEYNER TASARIMI --- */
+
+.glass-container {
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    border-radius: 40px;
+    color: white;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    width: 600px;
+}
+
+.current-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1#cityName {
+    font-size: 3.5rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+h2#temp {
+    font-size: 5rem;
+    margin: 10px 0 0 0;
+    font-weight: 200;
+}
+
+#description {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-top: 5px;
+    text-transform: capitalize;
+}
+
+/* --- 5 GÜNLÜK TABLO DÜZENİ --- */
+
+.forecast-table {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.forecast-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 5px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.forecast-column:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.forecast-column:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+
+.forecast-column .day-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.forecast-column .weather-desc {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-bottom: 8px;
+    min-height: 2em;
+}
+
+.forecast-column .max-temp {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* --- ARAMA PANELİ --- */
+
+.search-wrapper {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    z-index: 10;
+}
+
+#search-toggle {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+#search-toggle:hover {
+    color: white;
+}
+
+.search-panel {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    display: flex;
+    gap: 5px;
+    background: rgba(15, 15, 15, 0.95);
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.search-panel.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#cityInput {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 8px 12px;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+}
+
+#searchBtn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    padding: 8px 15px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}

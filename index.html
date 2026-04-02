@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hava Durumu App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-default">
+    
+    <div class="search-wrapper">
+        <i class="fas fa-search" id="search-toggle"></i>
+        <div class="search-panel" id="search-panel">
+            <input type="text" id="cityInput" placeholder="Şehir ara...">
+            <button id="searchBtn">Ara</button>
+        </div>
+    </div>
+
+    <div class="glass-container">
+        
+        <div class="current-section">
+            <div class="main-info">
+                <h1 id="cityName">--</h1>
+                <p id="description">Konum alınıyor...</p>
+                <h2 id="temp">--°C</h2>
+            </div>
+            </div>
+
+        <div id="forecast" class="forecast-table">
+            </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
